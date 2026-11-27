@@ -260,6 +260,7 @@ const ny: Dict = {
   'err.coBeforeCiTime': 'Nthawi yotuluka iyenera kukhala pambuyo pa nthawi yolowa',
   'err.earlierDay': 'Ulendowu ndi wa tsiku lapitalo, sungalembedwenso kutuluka',
   'err.coFuture': 'Nthawi yotuluka siingakhale mtsogolo',
+  'err.malawiPhone': 'Enter a valid Malawi number, e.g. 0991 234 567',
   'err.phoneUsed': 'Foni kapena imelo imeneyo ikugwiritsidwa kale ntchito',
   'err.selfDisable': 'Simungathe kuzimitsa akaunti yanu',
   'err.ownerNotFound': 'Akaunti sinapezeke',

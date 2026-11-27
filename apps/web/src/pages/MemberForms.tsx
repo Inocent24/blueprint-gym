@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { fmtDate, METHODS, methodLabel, mwk } from '../format';
 import { errMsg, tr, useT } from '../i18n';
+import { phoneInputProps } from '../phone';
 import { ErrorBox, Header, LoadState, useClientId, useLoad } from '../ui';
 
 export function MemberFields({ v, set }: { v: any; set: (v: any) => void }) {
@@ -11,7 +12,7 @@ export function MemberFields({ v, set }: { v: any; set: (v: any) => void }) {
   return (
     <>
       <label>{tt('common.fullName')}<input {...f('full_name')} required minLength={2} autoComplete="off" /></label>
-      <label>{tt('common.phone')}<input {...f('phone')} type="tel" inputMode="tel" required minLength={5} /></label>
+      <label>{tt('common.phone')} <span className="req" aria-hidden="true">*</span><input {...f('phone')} {...phoneInputProps(tt('err.malawiPhone'))} /><small className="muted">{tt('err.malawiPhone')}</small></label>
       <label>{tt('common.gender')}
         <select {...f('gender')}><option value="">—</option><option value="male">{tt('common.male')}</option><option value="female">{tt('common.female')}</option></select>
       </label>

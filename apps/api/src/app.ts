@@ -13,6 +13,7 @@ import { now, nowMs } from './clock';
 import { authenticate, clearSessionCookie, DUMMY_HASH, requireOwner, setSessionCookie, signToken } from './auth';
 import { getMember, MEMBER_FILTERS, memberCounts, searchMembers } from './members';
 import { pgErrorResponse } from './errors';
+import { malawiPhone, normMalawiPhone } from './phone';
 import { addDays, dayRangeSql, HttpError, normPhone, todayStr } from './util';
 
 const METHODS = ['cash', 'airtel_money', 'tnm_mpamba', 'bank', 'card'] as const;
@@ -24,8 +25,10 @@ const optText = z.preprocess(emptyToUndef, z.string().trim().max(500).optional()
 const money = (min: 0 | 1) => z.number().int().min(min).max(config.maxMoney);
 const password = z.string().min(8, 'Password must be at least 8 characters')
   .refine((s) => Buffer.byteLength(s, 'utf8') <= 72, 'Password is too long (max 72 bytes)');
-const accountPhone = z.string().trim().transform(normPhone).pipe(z.string().min(5, 'Phone is too short').max(15, 'Phone is too long'));
+const accountPhone = malawiPhone;
 const accountEmail = z.union([z.literal('').transform(() => null), z.string().trim().toLowerCase().email()]).nullable().optional();
+// Login lookup: the normalised 0XXXXXXXXX form, plus plain digits so accounts stored before the Malawi rule still match.
+const loginPhoneKeys = (s: string) => [normMalawiPhone(s), normPhone(s)].filter((x): x is string => !!x);
 const PHONE_USED = 'That phone or email is already used';
 
 async function tx<T>(fn: (c: PoolClient) => Promise<T>): Promise<T> {
@@ -155,7 +158,7 @@ export function createApp(opts: { rateLimit?: boolean; proxySecret?: string } = 
     // an identifier with "@" is an email; anything else is a phone number
     const r = body.identifier.includes('@')
       ? await pool.query('SELECT * FROM owners WHERE lower(email) = lower($1)', [body.identifier])
-      : await pool.query('SELECT * FROM owners WHERE phone = $1', [normPhone(body.identifier)]);
+      : await pool.query('SELECT * FROM owners WHERE phone = ANY($1::text[])', [loginPhoneKeys(body.identifier)]);
     const o = r.rows[0];
     // always run bcrypt so a missing account costs the same as a wrong password
     const match = await bcrypt.compare(body.password, o ? o.password_hash : DUMMY_HASH);
@@ -247,7 +250,7 @@ export function createApp(opts: { rateLimit?: boolean; proxySecret?: string } = 
   // ---------- members ----------
   const memberFields = {
     full_name: z.string().trim().min(2).max(120),
-    phone: z.string().trim().min(5).max(30),
+    phone: malawiPhone,
     gender: z.preprocess(emptyToUndef, z.enum(['male', 'female']).optional()),
   };
   api.get('/members', async (req, res) => {

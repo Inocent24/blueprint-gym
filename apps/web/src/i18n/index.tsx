@@ -33,6 +33,7 @@ export function tr(key: TKey, vars?: Vars): string {
 
 const API_ERRORS: Record<string, TKey> = {
   'Wrong phone/email or password': 'err.wrongLogin',
+  'Enter a valid Malawi number, e.g. 0991 234 567': 'err.malawiPhone',
   'Not logged in': 'err.notLoggedIn',
   'Session expired': 'err.sessionExpired',
   'Account disabled': 'err.accountDisabled',

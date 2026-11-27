@@ -84,11 +84,11 @@ describe('request hardening', () => {
     const { agent } = await login();
     const noType = await agent.post('/api/auth/logout');
     expect(noType.status).toBe(415);
-    const form = await agent.post('/api/members').type('form').send('full_name=Abc&phone=12345');
+    const form = await agent.post('/api/members').type('form').send('full_name=Abc&phone=0991234567');
     expect(form.status).toBe(415);
-    const cross = await agent.post('/api/members').set('Sec-Fetch-Site', 'cross-site').send({ full_name: 'Abc Def', phone: '12345' });
+    const cross = await agent.post('/api/members').set('Sec-Fetch-Site', 'cross-site').send({ full_name: 'Abc Def', phone: '0991234567' });
     expect(cross.status).toBe(403);
-    const same = await agent.post('/api/members').set('Sec-Fetch-Site', 'same-origin').send({ full_name: 'Abc Def', phone: '12345' });
+    const same = await agent.post('/api/members').set('Sec-Fetch-Site', 'same-origin').send({ full_name: 'Abc Def', phone: '0991234567' });
     expect(same.status).toBe(201);
     expect((await agent.get('/api/members').set('Sec-Fetch-Site', 'cross-site')).status).toBe(200); // reads are not blocked
   });
@@ -124,7 +124,7 @@ describe('roles and permissions', () => {
     expect((await mgr.post('/api/plans').send({ name: 'X', duration_days: 5, price_mwk: 100 })).status).toBe(403);
     expect((await mgr.patch(`/api/plans/${plans['Daily']}`).send({ price_mwk: 1 })).status).toBe(403);
     expect((await mgr.get('/api/owners')).status).toBe(403);
-    expect((await mgr.post('/api/owners').send({ full_name: 'Third Person', phone: '0777000111', password: 'long-enough-1' })).status).toBe(403);
+    expect((await mgr.post('/api/owners').send({ full_name: 'Third Person', phone: '0888000111', password: 'long-enough-1' })).status).toBe(403);
     const ownerId = (await owner.get('/api/owners')).body.owners.find((o: any) => o.role === 'owner').id;
     expect((await mgr.patch(`/api/owners/${ownerId}`).send({ is_active: false })).status).toBe(403);
     expect((await mgr.post(`/api/owners/${ownerId}/password`).send({ new_password: 'hacked-pass-1' })).status).toBe(403);
@@ -132,6 +132,30 @@ describe('roles and permissions', () => {
     expect((await owner.post(`/api/payments/${payId}/void`).send({ reason: 'mistake made' })).status).toBe(200);
     expect((await owner.post('/api/plans').send({ name: 'Weekly', duration_days: 7, price_mwk: 9000 })).status).toBe(201);
     expect((await owner.patch(`/api/plans/${plans['Daily']}`).send({ price_mwk: 2500 })).status).toBe(200);
+  });
+  it('members need a valid Malawi mobile number, stored as 0XXXXXXXXX', async () => {
+    const { agent } = await login();
+    const ok = await agent.post('/api/members').send({ full_name: 'Phone Ok', phone: '0991234567' });
+    expect(ok.status).toBe(201);
+    expect(ok.body.member.phone).toBe('0991234567');
+    const intl = await agent.post('/api/members').send({ full_name: 'Phone Intl', phone: '+265 881 234 567' });
+    expect(intl.status).toBe(201);
+    expect(intl.body.member.phone).toBe('0881234567');
+    for (const bad of ['12345', '0711234567', '099123456']) {
+      const r = await agent.post('/api/members').send({ full_name: 'Phone Bad', phone: bad });
+      expect(r.status).toBe(400);
+      expect(r.body.error).toBe('Enter a valid Malawi number, e.g. 0991 234 567');
+    }
+    expect((await agent.patch(`/api/members/${ok.body.member.id}`).send({ phone: '0711234567' })).status).toBe(400);
+    const upd = await agent.patch(`/api/members/${ok.body.member.id}`).send({ phone: '265-991-234-568' });
+    expect(upd.status).toBe(200);
+    expect((await agent.get(`/api/members/${ok.body.member.id}`)).body.member.phone).toBe('0991234568');
+  });
+  it('staff phones follow the same rule and login accepts any form', async () => {
+    const { agent } = await login();
+    expect((await agent.patch('/api/account').send({ full_name: 'Renamed Owner', phone: '12345', email: '' })).status).toBe(400);
+    expect((await login('+265999111222')).res.status).toBe(200);
+    expect((await login('265 999 111 222')).res.status).toBe(200);
   });
   it('both roles can use check-in, members, payments list, dashboard, missing check-outs', async () => {
     for (const who of [await login(), await loginManager()]) {
@@ -151,8 +175,8 @@ describe('roles and permissions', () => {
     await pool.query(`DELETE FROM owners WHERE role='manager'`);
     const r = await agent.post('/api/owners').send({ full_name: 'New Manager', phone: '+265 888 000 111', email: 'NEW@X.com', password: 'long-enough-1', role: 'owner' });
     expect(r.status).toBe(201);
-    expect(r.body.owner).toMatchObject({ role: 'manager', phone: '265888000111', email: 'new@x.com' });
-    expect((await agent.post('/api/owners').send({ full_name: 'Another One', phone: '0777000111', password: 'long-enough-1' })).status).toBe(409);
+    expect(r.body.owner).toMatchObject({ role: 'manager', phone: '0888000111', email: 'new@x.com' });
+    expect((await agent.post('/api/owners').send({ full_name: 'Another One', phone: '0888000111', password: 'long-enough-1' })).status).toBe(409);
     expect((await login('new@x.com', 'long-enough-1')).res.body.owner.role).toBe('manager');
   });
   it('protects the last active owner', async () => {
@@ -185,13 +209,13 @@ describe('my account', () => {
     const { agent } = await login();
     const r = await agent.patch('/api/account').send({ full_name: 'Renamed Owner', phone: '+265 999 111 333', email: 'New.Owner@X.com' });
     expect(r.status).toBe(200);
-    expect(r.body.owner).toMatchObject({ full_name: 'Renamed Owner', phone: '265999111333', email: 'new.owner@x.com' });
+    expect(r.body.owner).toMatchObject({ full_name: 'Renamed Owner', phone: '0999111333', email: 'new.owner@x.com' });
     expect((await agent.patch('/api/account').send({ full_name: 'Renamed Owner', phone: MANAGER.phone, email: '' })).status).toBe(409);
-    expect((await agent.patch('/api/account').send({ full_name: 'Renamed Owner', phone: '265999111333', email: 'M@X.com' })).status).toBe(409);
-    const cleared = await agent.patch('/api/account').send({ full_name: 'Renamed Owner', phone: '265999111333', email: '' });
+    expect((await agent.patch('/api/account').send({ full_name: 'Renamed Owner', phone: '0999111333', email: 'M@X.com' })).status).toBe(409);
+    const cleared = await agent.patch('/api/account').send({ full_name: 'Renamed Owner', phone: '0999111333', email: '' });
     expect(cleared.body.owner.email).toBeNull();
-    expect((await agent.get('/api/auth/me')).body.owner.phone).toBe('265999111333');
-    expect((await login('265999111333')).res.status).toBe(200);
+    expect((await agent.get('/api/auth/me')).body.owner.phone).toBe('0999111333');
+    expect((await login('0999111333')).res.status).toBe(200);
   });
   it('changes password: wrong current rejected, old cookie invalid, other devices logged out, this one kept', async () => {
     const a = await login();

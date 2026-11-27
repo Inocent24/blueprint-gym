@@ -1,3 +1,4 @@
+import { phoneInputProps } from '../phone';
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
@@ -77,7 +78,7 @@ export function MyAccount() {
       <form className="card form" onSubmit={save}>
         <h2 className="section">{tt('account.details')}</h2>
         <label>{tt('common.fullName')}<input {...f('full_name')} required minLength={2} autoComplete="name" /></label>
-        <label>{tt('common.phone')}<input {...f('phone')} type="tel" inputMode="tel" required minLength={5} autoComplete="tel" /></label>
+        <label>{tt('common.phone')} <span className="req" aria-hidden="true">*</span><input {...f('phone')} {...phoneInputProps(tt('err.malawiPhone'))} autoComplete="tel" /><small className="muted">{tt('err.malawiPhone')}</small></label>
         <label>{tt('mgmt.email')}<input {...f('email')} type="email" autoComplete="email" autoCapitalize="none" /></label>
         <ErrorBox msg={err} />
         {ok && <div className="alert ok" role="status">{ok}</div>}
@@ -217,7 +218,7 @@ export function Management() {
       {adding && (
         <form className="card form" onSubmit={save}>
           <label>{tt('common.fullName')}<input {...f('full_name')} required minLength={2} /></label>
-          <label>{tt('common.phone')}<input {...f('phone')} type="tel" required /></label>
+          <label>{tt('common.phone')} <span className="req" aria-hidden="true">*</span><input {...f('phone')} {...phoneInputProps(tt('err.malawiPhone'))} /><small className="muted">{tt('err.malawiPhone')}</small></label>
           <label>{tt('mgmt.email')}<input {...f('email')} type="email" autoCapitalize="none" /></label>
           <label>{tt('mgmt.password')}<input {...f('password')} type="password" minLength={8} required autoComplete="new-password" /></label>
           <ErrorBox msg={err} />

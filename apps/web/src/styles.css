@@ -423,3 +423,5 @@ html[lang='ny'] .tab { font-size: 11px; letter-spacing: -.01em; }
 .row-actions { display: flex; gap: 8px; flex: 1 1 100%; }
 .row-actions .btn { flex: 1 1 0; }
 .row.stack + .card.form { margin: 8px 12px 12px; }
+
+.req { color: #d32f2f; font-weight: 700; }

@@ -259,6 +259,7 @@ const en = {
   'err.coBeforeCiTime': 'Check-out must be after the check-in time',
   'err.earlierDay': 'This visit is from an earlier day and can no longer be checked out',
   'err.coFuture': 'Check-out cannot be in the future',
+  'err.malawiPhone': 'Enter a valid Malawi number, e.g. 0991 234 567',
   'err.phoneUsed': 'That phone or email is already used',
   'err.selfDisable': "You can't disable your own account",
   'err.ownerNotFound': 'Owner not found',
