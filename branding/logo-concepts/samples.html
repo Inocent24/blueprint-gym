@@ -1,0 +1,95 @@
+<title>Blueprint Gym Logos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a design proposal for gym owners
+   IDEA a blueprint sheet: logo samples pinned on blueprint-blue drafting paper
+   PICTURE the Inkscape renders themselves, the recommended one first and largest
+   COLOUR deep blueprint navy ground, blueprint blue panels, white ink, pale blue notes
+   TYPE Barlow Condensed + Barlow (the logo's own lettering)
+   LAYOUT laptop: title + pick left, big pick right, then 3-col grid; phone: stacked */
+:root{color-scheme:dark;--deep:#0b2853;--blue:#123f7e;--ink:#fff;--soft:#b8cff0;--edge:rgba(200,222,255,.25)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--deep);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+h1{font:800 clamp(36px,5vw,56px)/1.03 "Barlow Condensed",sans-serif;margin:0 0 12px}
+h2{font:800 30px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px}
+h3{font:700 23px/1.15 "Barlow Condensed",sans-serif;margin:12px 0 4px}
+p{margin:0 0 12px;max-width:60ch;color:var(--soft)}
+.pick{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px;margin-bottom:12px}
+img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--edge)}
+.trio{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:10px;align-items:center}
+.trio img:last-child{border:0;max-width:120px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
+.card p{font-size:15px;margin:0}
+.sheet{margin-top:8px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.top{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band">
+  <div class="wrap top">
+    <div>
+      <span class="pick">My pick: 1. Plate B</span>
+      <h1>The Blueprint Gym logo samples</h1>
+      <p>Six concepts drawn in Inkscape, in blueprint style: white on blueprint blue, with faint drafting lines that drop away at small sizes.</p>
+      <p>Plate B is the letter B made from an upright bar and two weight plates. It's the gym's initial and a piece of gym kit at once, and it stays clear as a phone app icon.</p>
+      <div class="trio">
+        <img src="png/1-plate-b-on-white.png" alt="Plate B on white">
+        <img src="png/1-plate-b-app-icon.png" alt="Plate B app icon">
+      </div>
+    </div>
+    <img src="png/1-plate-b.png" alt="Plate B logo on blueprint blue">
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Round 2: eight bolder ideas</h2>
+    <p>More playful and more colour: a lifter in da Vinci's circle and square, a pencil barbell, a 3D block, a rubber stamp, a gym building with a barbell roof, plates stacked as stairs, a blueprint scroll as a dumbbell, and a sporty italic.</p>
+    <img class="sheet" src="png/contact-sheet-round-2.png" alt="Round 2 logo concepts side by side">
+    <div class="grid" id="grid2"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Round 1: six concepts</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Side by side</h2>
+    <p>Each concept on blue, on white, as an app icon and at favicon size.</p>
+    <img class="sheet" src="png/contact-sheet.png" alt="All six logo concepts side by side">
+  </div>
+</section>
+
+<script>
+{
+const C=[
+ ['1-plate-b','Plate B','B made from an upright bar and two weight plates. Best all-rounder.'],
+ ['2-title-block','Title block','A barbell on an engineering sheet, with the name in the title-block corner. Signs, shirts, receipts.'],
+ ['3-floor-plan-bg','Floor plan BG','B and G drawn as walls on a floor plan; the G’s crossbar is an open door.'],
+ ['4-compass-kettlebell','Compass kettlebell','A kettlebell set out with a compass, B cut through the bell. Bags, caps, embroidery.'],
+ ['5-ruler-wordmark','Ruler wordmark','THE BLUEPRINT standing on a measuring rule, GYM in a solid block. Shopfront sign.'],
+ ['6-hex-plate','Hex plate','The end of a hex dumbbell with a B stamped in. Stickers, membership cards.']
+];
+const R2=[
+ ['7-vitruvian-lifter','Vitruvian lifter','A lifter pressing a barbell inside the circle and square of da Vinci’s famous drawing: the body as a design.'],
+ ['8-pencil-barbell','Pencil barbell','A drafting pencil is the bar, plates on it, tip still drawing the line. Plan it, then lift it.'],
+ ['9-isometric-block','Isometric block','A 3D building block in three blues with a grid on one face and a big B on the other. Modern, techy.'],
+ ['10-approved-stamp','Approved stamp','An architect’s red APPROVED stamp around a barbell: “Strong by design”. Great on shirts, cups and membership cards.'],
+ ['11-barbell-roof','Barbell-roof building','The gym building drawn like an elevation, with a barbell as its roof and a yellow B door. “Come in”.'],
+ ['12-progress-stairs','Progress stairs','Weight plates stacked into rising steps with an orange arrow: progress, step by step.'],
+ ['13-scroll-dumbbell','Scroll dumbbell','A rolled-up blueprint whose two rolls are the dumbbell ends. A sly double meaning.'],
+ ['14-sport-italic','Sport italic','Fast italic lettering with a barbell underline, electric blue on black. Sporty, loud, very gym.']
+];
+document.getElementById('grid2').innerHTML=R2.map(([s,n,t],i)=>`<article class="card"><img src="png/${s}.png" alt="${n} logo" loading="lazy"><h3>${i+7}. ${n}</h3><p>${t}</p></article>`).join('');
+document.getElementById('grid').innerHTML=C.map(([s,n,t],i)=>`<article class="card"><img src="png/${s}.png" alt="${n} logo" loading="lazy"><h3>${i+1}. ${n}</h3><p>${t}</p></article>`).join('');
+}
+</script>

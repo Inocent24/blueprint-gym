@@ -1,0 +1,16 @@
+node_modules
+dist
+.env
+*.local.md
+*.local
+.DS_Store
+coverage
+apps/web/dev-dist
+
+.remember/
+apps/web/tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# Editor and local tool folders
+.idea/
+.claude/

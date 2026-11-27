@@ -1,0 +1,38 @@
+# Render blueprint: the API only. The web app is on Cloudflare Pages, the database on Neon (see docs/DEPLOY.md).
+#
+# Trust-proxy math: client -> Cloudflare Pages function (sets X-Forwarded-For = client IP)
+#   -> Render's proxy (appends the function's IP) -> app.
+# TRUST_PROXY=2 therefore makes req.ip the real client IP. Direct hits on the onrender.com URL are refused
+# by the X-Proxy-Secret check, so nobody can spoof X-Forwarded-For.
+services:
+  - type: web
+    name: blueprint-gym-api
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build -w apps/api
+    startCommand: npm run start:prod -w apps/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "2"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: GYM_TZ
+        value: Africa/Blantyre
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PROXY_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SEED_OWNER_PASSWORD
+        sync: false
+      - key: SEED_MANAGER_PASSWORD
+        sync: false

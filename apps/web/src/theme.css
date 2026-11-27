@@ -1,0 +1,51 @@
+/*
+ * THEME FILE: every colour in the app lives here. Edit this one file to re-skin the whole app.
+ * Also read by vite.config.ts for the PWA manifest theme_color/background_color and the
+ * <meta name="theme-color"> tag (see --manifest-color below).
+ * App palette (owner choice): navy + glacier blue. #123F7E is the LOGO blue only.
+ * styles.css only ever uses these variables, never a raw colour.
+ *
+ * Contrast notes (WCAG AA): text on --c-paper/--c-card uses --c-ink or --c-muted (>= 4.5:1);
+ * text on --c-primary/--c-dark uses --c-on-primary or --c-on-dark-muted (>= 4.5:1);
+ * each status trio (bg / fg / border) keeps fg-on-bg >= 4.5:1.
+ */
+:root {
+  --manifest-color: #0B1F3A;      /* PWA theme_color + background_color + browser UI colour */
+
+  /* brand + chrome */
+  --c-primary: #0B1F3A;           /* top bars, main buttons, selected states */
+  --c-on-primary: #ffffff;        /* text/icons on primary */
+  --c-primary-tint: #CFE6F1;      /* light tint of primary (selected plan card, pressed rows) */
+  --c-dark: #071428;              /* tab bar, totals panel */
+  --c-dark-2: #14305a;
+  --c-grid: #17325a;              /* blueprint grid lines on top bar / login */
+  --c-highlight: #8CC4DE;         /* accent: active tab marker, buttons on top bar */
+  --c-on-highlight: #071428;
+  --c-on-dark-muted: #B9CFE3;     /* secondary text on dark/primary surfaces */
+  --c-tab-idle: #9FB8D0;          /* inactive tab icon + label on the tab bar */
+
+  /* surfaces + text */
+  --c-paper: #EAF4F9;             /* page background */
+  --c-card: #ffffff;
+  --c-white: #ffffff;
+  --c-ink: #0B1F3A;               /* body text */
+  --c-muted: #42566E;             /* secondary text, placeholders */
+  --c-line: #BCD8E7;              /* hairlines, card borders */
+  --c-border-strong: #5F7F9B;     /* input and outline-button borders (>= 3:1 on white) */
+  --c-focus: #1B6BB0;             /* keyboard focus ring on light surfaces (>= 3:1) */
+  --c-shadow: rgba(7, 20, 40, .20);
+  --c-scrim-top: rgba(7, 20, 40, .45);     /* login photo: dark gradient so white text keeps AA contrast */
+  --c-scrim-mid: rgba(7, 20, 40, .55);
+  --c-scrim-bottom: rgba(7, 20, 40, .94);
+  --c-glass: rgba(7, 20, 40, .66);         /* login panel over the photo (with backdrop blur) */
+  --c-glass-solid: rgba(7, 20, 40, .92);   /* login panel fallback: no backdrop-filter / reduced transparency */
+  --c-glass-border: rgba(185, 207, 227, .35);
+
+  /* status colours: bg / fg (text) / border for each. Class names from the API: green, orange, red. */
+  --c-green: #16a34a;  --c-green-bg: #dcfce7; --c-green-fg: #14532d; --c-green-border: #4fbf7b;
+  --c-amber: #d97706;  --c-amber-bg: #fef3c7; --c-amber-fg: #78350f; --c-amber-border: #e0b23e;
+  --c-red: #dc2626;    --c-red-bg: #fee2e2;   --c-red-fg: #7f1d1d;   --c-red-border: #ee8f8f;
+  --c-danger: #b91c1c; --c-danger-text: #991b1b; --c-on-danger: #ffffff;
+  --c-warn: #b45309;   --c-on-warn: #ffffff;   /* amber result icon */
+  --c-checkout: #8CC4DE; --c-on-checkout: #071428; --c-checkout-border: #0B1F3A;  /* Check out button: glacier fill, navy text */
+}
