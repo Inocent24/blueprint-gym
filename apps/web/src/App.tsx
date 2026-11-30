@@ -23,9 +23,19 @@ const tabs = [
 ];
 
 export default function App() {
-  const { owner, loading, offline, retry, isOwner } = useAuth();
+  const { owner, loading, waking, offline, retry, isOwner } = useAuth();
   const loc = useLocation();
   const { t } = useT();
+  if (loading && waking) {
+    return (
+      <div className="splash">
+        <div>
+          <strong>{t('app.waking')}</strong>
+          <div>{t('app.wakingHint')}</div>
+        </div>
+      </div>
+    );
+  }
   if (loading) return <div className="splash">{t('app.loading')}</div>;
   if (offline) {
     return (

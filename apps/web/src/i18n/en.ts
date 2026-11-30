@@ -270,6 +270,8 @@ const en = {
   'common.loadMore': 'Load more',
   'app.offline': 'Can\'t reach the server',
   'app.offlineHint': 'Check your connection and try again.',
+  'app.waking': 'Waking up the server…',
+  'app.wakingHint': 'This can take up to a minute the first time. Please keep this page open.',
   'role.owner': 'Owner',
   'role.manager': 'Manager',
   'status.startsOn': 'Starts {date}',

@@ -271,6 +271,8 @@ const ny: Dict = {
   'common.loadMore': 'Onetsani zina',
   'app.offline': 'Seva siikupezeka',
   'app.offlineHint': 'Onani intaneti ndi kuyesanso.',
+  'app.waking': 'Tikudzutsa seva…',
+  'app.wakingHint': 'Izi zingatenge mphindi imodzi koyamba. Chonde musatseke tsambali.',
   'role.owner': 'Mwini',
   'role.manager': 'Manejala',
   'status.startsOn': 'Iyamba {date}',
