@@ -14,3 +14,13 @@ apps/web/tsconfig.tsbuildinfo
 # Editor and local tool folders
 .idea/
 .claude/
+
+# Local AI tool files
+.agents/
+.claude/
+CLAUDE.md
+AGENTS.md
+skills-lock.json
+graphify-out/
+.impeccable/
+.taste-skill/
